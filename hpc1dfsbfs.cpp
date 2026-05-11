@@ -45,6 +45,7 @@ void parallel_bfs(int start, int n) {
 // ✅ Parallel DFS using OpenMP tasks
 void dfs_task(int u) {
     cout << u << " ";
+     #pragma omp critical
 
     for (int v : adj[u]) {
         if (!visited[v]) {
